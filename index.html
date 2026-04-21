@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simpro Group — Global Partnerships Programme</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f1f5f9; color: #1e293b; }
+
+    /* HEADER */
+    .header { background: #0f172a; color: white; padding: 28px 40px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .header-left .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #94a3b8; margin-bottom: 6px; }
+    .header-left h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.3px; }
+    .header-left .subtitle { font-size: 13px; color: #94a3b8; margin-top: 4px; }
+    .header-right { text-align: right; }
+    .header-right .label { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .header-right .name { font-size: 14px; font-weight: 600; }
+    .header-right .role { font-size: 12px; color: #94a3b8; }
+
+    /* LAYOUT */
+    .container { max-width: 1400px; margin: 0 auto; padding: 24px 24px 0; }
+
+    /* PILLARS GRID */
+    .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+
+    /* PILLAR CARD */
+    .pillar { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+    .pillar-header { padding: 14px 16px; color: white; }
+    .pillar-header .pillar-num { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0.75; margin-bottom: 4px; }
+    .pillar-header .pillar-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
+
+    .pillar-body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .pillar-desc { font-size: 12px; color: #64748b; line-height: 1.6; }
+
+    /* ACTIVITIES BOX */
+    .activities-box { border-radius: 8px; padding: 10px 12px; }
+    .box-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #475569; margin-bottom: 6px; }
+    .activities-box ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .activities-box ul li { font-size: 11px; color: #475569; line-height: 1.5; display: flex; gap: 6px; }
+    .activities-box ul li::before { content: "→"; opacity: 0.5; flex-shrink: 0; }
+
+    /* SUBPILLAR */
+    .subpillar { border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+    .subpillar-name { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #475569; margin-bottom: 4px; }
+    .subpillar-desc { font-size: 11px; color: #64748b; line-height: 1.5; margin-bottom: 8px; }
+
+    /* ROLE CARD */
+    .roles-section { margin-top: auto; }
+    .role-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+    .role-card:last-child { margin-bottom: 0; }
+    .role-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #1e293b; margin-bottom: 4px; }
+    .role-resp { font-size: 11px; color: #64748b; line-height: 1.5; margin-bottom: 6px; }
+    .people { display: flex; flex-wrap: wrap; gap: 4px; }
+    .person { font-size: 11px; font-weight: 500; background: white; border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 8px; color: #334155; }
+    .person-note { font-size: 10px; color: #94a3b8; font-style: italic; }
+    .badge-gap { font-size: 11px; font-weight: 600; background: #fffbeb; border: 1px solid #f59e0b; border-radius: 4px; padding: 2px 8px; color: #92400e; }
+    .badge-tbd { font-size: 11px; font-weight: 600; background: #f8fafc; border: 1px solid #94a3b8; border-radius: 4px; padding: 2px 8px; color: #475569; }
+
+    /* PILLAR COLORS */
+    .p1 .pillar-header { background: #1d4ed8; }
+    .p1 .activities-box { background: #eff6ff; }
+    .p1 .subpillar { background: #eff6ff; }
+
+    .p2 .pillar-header { background: #7e22ce; }
+    .p2 .activities-box { background: #faf5ff; }
+    .p2 .subpillar { background: #faf5ff; }
+
+    .p3 .pillar-header { background: #15803d; }
+    .p3 .activities-box { background: #f0fdf4; }
+    .p3 .subpillar { background: #f0fdf4; }
+
+    .p4 .pillar-header { background: #c2410c; }
+    .p4 .activities-box { background: #fff7ed; }
+    .p4 .subpillar { background: #fff7ed; }
+
+    /* LEADERSHIP SECTION */
+    .leadership { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 18px 20px; margin-bottom: 20px; }
+    .section-title { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #94a3b8; margin-bottom: 14px; }
+    .leadership-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .leader-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; }
+    .leader-title { font-size: 11px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+    .leader-desc { font-size: 11px; color: #64748b; line-height: 1.6; margin-bottom: 8px; }
+    .priority-tag { display: inline-block; font-size: 10px; font-weight: 600; background: #fef2f2; border: 1px solid #fca5a5; border-radius: 4px; padding: 2px 7px; color: #991b1b; margin-top: 6px; }
+
+    /* FOOTER */
+    .footer { max-width: 1400px; margin: 0 auto; padding: 12px 24px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .legend { display: flex; gap: 20px; align-items: center; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #64748b; }
+    .legend-dot-gap { width: 10px; height: 10px; border-radius: 3px; background: #fffbeb; border: 1.5px solid #f59e0b; }
+    .legend-dot-tbd { width: 10px; height: 10px; border-radius: 3px; background: #f8fafc; border: 1.5px solid #94a3b8; }
+    .legend-dot-priority { width: 10px; height: 10px; border-radius: 3px; background: #fef2f2; border: 1.5px solid #fca5a5; }
+    .footer-note { font-size: 11px; color: #94a3b8; font-style: italic; }
+
+    @media (max-width: 1100px) {
+      .pillars { grid-template-columns: repeat(2, 1fr); }
+      .leadership-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="eyebrow">Simpro Group</div>
+      <h1>Global Partnerships Programme</h1>
+      <div class="subtitle">Four-Pillar Model &nbsp;·&nbsp; Roles &amp; Responsibilities &nbsp;·&nbsp; April 2026</div>
+    </div>
+    <div class="header-right">
+      <div class="label">Programme Lead</div>
+      <div class="name">David Sciacca</div>
+      <div class="role">VP Partnerships</div>
+    </div>
+  </div>
+
+  <!-- PILLARS -->
+  <div class="container">
+    <div class="pillars">
+
+      <!-- PILLAR 1: Professional Service Partnerships -->
+      <div class="pillar p1">
+        <div class="pillar-header">
+          <div class="pillar-num">Pillar 1</div>
+          <div class="pillar-title">Professional Service Partnerships</div>
+        </div>
+        <div class="pillar-body">
+          <div class="pillar-desc">Business coaches, consultants, accounting firms, and integration partners who refer clients to Simpro Group.</div>
+          <div class="activities-box">
+            <div class="box-label">Key Activities</div>
+            <ul>
+              <li>New partner acquisition — identify and sign partners capable of referring leads</li>
+              <li>Partner relationship management — grow SQOs and MRR from the existing partner base</li>
+            </ul>
+          </div>
+          <div class="roles-section">
+            <div class="box-label">Roles</div>
+            <div class="role-card">
+              <div class="role-title">Partner Manager</div>
+              <div class="role-resp">Acquire new professional service partners and manage existing relationships to grow SQOs and MRR.</div>
+              <div class="people">
+                <span class="person">Josh Dodman (UK)</span>
+                <span class="person">Dan Armitage (UK)</span>
+                <span class="person">Addison Mincham (ANZ)</span>
+                <span class="person">Amy Murphy (ANZ)</span>
+                <span class="person">James Lee (North America · Business Coaches)</span>
+              </div>
+            </div>
+            <div class="role-card">
+              <div class="role-title">Strategic Partner Manager</div>
+              <div class="role-resp">Senior management of large, commercially significant partner accounts (e.g. Sage, Fortus).</div>
+              <div class="people">
+                <span class="person">Praj Kanadia (UK)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PILLAR 2: Technology Partnerships -->
+      <div class="pillar p2">
+        <div class="pillar-header">
+          <div class="pillar-num">Pillar 2</div>
+          <div class="pillar-title">Technology Partnerships</div>
+        </div>
+        <div class="pillar-body">
+          <div class="pillar-desc">Upstream and downstream software integrations — including iPaaS (Integration Platform as a Service) partners — that extend Simpro's reach and protect competitive positioning.</div>
+          <div class="subpillar">
+            <div class="subpillar-name">↑ Upstream</div>
+            <div class="subpillar-desc">Accounting, payments &amp; payroll providers. Mission-critical for new customer acquisition and competitive differentiation. Requires coordinated GTM with Pete's team and active partner relationship management — including joint events, roundtables, and co-marketing.</div>
+            <div class="role-card">
+              <div class="role-title">Upstream Technology Partnerships Lead</div>
+              <div class="role-resp">Acquire and manage upstream integrations. Coordinate GTM activation with marketing. Drive joint events and co-marketing with upstream partners.</div>
+              <div class="people">
+                <span class="badge-gap">⚠ Open role — no dedicated owner</span>
+              </div>
+            </div>
+          </div>
+          <div class="subpillar">
+            <div class="subpillar-name">↓ Downstream</div>
+            <div class="subpillar-desc">Frontier point solutions writing to Simpro APIs. Monetised via API access fees, utilisation fees, and rev share. Core-competitive partners excluded.</div>
+            <div class="role-card">
+              <div class="role-title">Principal Technology Partnerships</div>
+              <div class="role-resp">Validate inbound partner requests. Govern API endpoint access, monitor utilisation, and enforce core boundary protections.</div>
+              <div class="people">
+                <span class="person">Noam Horenczyk (Global)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PILLAR 3: Supplier Integrations -->
+      <div class="pillar p3">
+        <div class="pillar-header">
+          <div class="pillar-num">Pillar 3</div>
+          <div class="pillar-title">Supplier Integrations</div>
+        </div>
+        <div class="pillar-body">
+          <div class="pillar-desc">Embedding supplier catalogues into the Simpro ecosystem to streamline client workflows and create commercial monetisation opportunities.</div>
+          <div class="activities-box">
+            <div class="box-label">Key Activities</div>
+            <ul>
+              <li>Commercial acquisition of supplier integrations and negotiation of monetisation terms</li>
+              <li>Field-based relationship management — events, local hosting, boots on ground</li>
+              <li>Integration quality: clean UX and API build (product dependency — non-negotiable)</li>
+            </ul>
+          </div>
+          <div class="roles-section">
+            <div class="box-label">Roles</div>
+            <div class="role-card">
+              <div class="role-title">Supplier Integration Commercial Lead</div>
+              <div class="role-resp">Identify and secure commercial agreements with suppliers. Negotiate monetisation terms (access fees, rev share).</div>
+              <div class="people">
+                <span class="person">Max Kruger (Global)</span>
+              </div>
+            </div>
+            <div class="role-card">
+              <div class="role-title">Partner Manager (Supplier)</div>
+              <div class="role-resp">Ongoing supplier relationship management — field events, local hosting, joint initiatives to drive adoption and SQOs.</div>
+              <div class="people">
+                <span class="badge-tbd">TBD — likely existing Partner Managers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PILLAR 4: Associations -->
+      <div class="pillar p4">
+        <div class="pillar-header">
+          <div class="pillar-num">Pillar 4</div>
+          <div class="pillar-title">Associations</div>
+        </div>
+        <div class="pillar-body">
+          <div class="pillar-desc">Trade and industry associations providing access to local chapters and registered trades businesses for new client acquisition.</div>
+          <div class="activities-box">
+            <div class="box-label">Key Activities</div>
+            <ul>
+              <li>Bottom-up: local chapter engagement and boots-on-ground field marketing</li>
+              <li>Top-down: national/peak body relationships that cascade to all registered members</li>
+              <li>Event sponsorship and local community presence to drive SQOs</li>
+            </ul>
+          </div>
+          <div class="roles-section">
+            <div class="box-label">Roles</div>
+            <div class="role-card">
+              <div class="role-title">Partner Manager</div>
+              <div class="role-resp">Association relationship management across all regions — local chapters, national bodies, events and field presence.</div>
+              <div class="people">
+                <span class="person">James Cannon (UK)</span>
+                <span class="person">Josh Dodman (UK)</span>
+                <span class="person">Dan Armitage (UK)</span>
+                <span class="person">Praj Kanadia (UK)</span>
+                <span class="person">James Lee (North America)</span>
+                <span class="person">Addison Mincham (ANZ)</span>
+                <span class="person">Amy Murphy (ANZ)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /pillars -->
+
+    <!-- REGIONAL LEADERSHIP -->
+    <div class="leadership">
+      <div class="section-title">Regional Overview</div>
+      <div class="leadership-grid">
+
+        <div class="leader-card">
+          <div class="leader-title">UK</div>
+          <div class="leader-desc">Owns the four-pillar strategy across Simpro and BigChange. Accountable for partner-sourced SQO pipeline and closed revenue. Manages senior partner relationships (ADI, City Plumbing, Fortus, Sage). Sits on FIA Technology Council.</div>
+          <div class="people"><span class="person">James Cannon — Director of Partnerships</span></div>
+        </div>
+
+        <div class="leader-card">
+          <div class="leader-title">North America</div>
+          <div class="leader-desc">James Lee is currently quarterbacking associations and business coach partnerships as the foundation for the North American programme. The highest-priority areas to expand into — given their impact on new customer acquisition — are supplier integrations and upstream technology partnerships.</div>
+          <div class="people"><span class="person">James Lee</span></div>
+          <div>
+            <span class="priority-tag">Priority: Supplier Integrations</span>
+            <span class="priority-tag" style="margin-left:4px">Priority: Upstream Technology</span>
+          </div>
+        </div>
+
+        <div class="leader-card">
+          <div class="leader-title">ANZ (Australia &amp; New Zealand)</div>
+          <div class="leader-desc">All four pillars are currently being serviced by the existing partner management team. Supplier integrations represent the most significant deficiency and the clearest opportunity for investment and growth.</div>
+          <div class="people">
+            <span class="person">Addison Mincham</span>
+            <span class="person">Amy Murphy</span>
+          </div>
+          <div><span class="priority-tag">Deficiency: Supplier Integrations</span></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /container -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="legend">
+      <div class="legend-item"><span class="legend-dot-gap"></span> Open gap — role not yet filled</div>
+      <div class="legend-item"><span class="legend-dot-tbd"></span> TBD — to be confirmed</div>
+      <div class="legend-item"><span class="legend-dot-priority"></span> Priority area</div>
+    </div>
+    <div class="footer-note">Internal use only — not for external distribution</div>
+  </div>
+
+</body>
+</html>
